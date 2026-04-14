@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PICTURA — Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:#FAF7F2;color:#1A1714;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block}
+button{border:none;background:none;font-family:inherit;cursor:pointer}
+ul{list-style:none}
+input,select{font-family:inherit}
+:root{
+  --ivory:#F5F0E8;--cream:#FAF7F2;--beige:#EDE5D8;--cloud:#EAE4DC;
+  --rose:#C9958E;--blush:#E8C5BF;--accent:#B8865A;--gold:#C8A450;
+  --deep:#1A1714;--taupe:#8A7968;--warm-white:#FDFCF9;--border:#DDD5C8;
+  --nav-h:72px;
+}
+/* ════ NAV ════ */
+nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;padding:0 52px;
+  background:rgba(253,252,249,.96);backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:10.5px;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--taupe);position:relative;padding-bottom:4px;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--accent);transition:width .35s}
+.nav-links a:hover{color:var(--deep)}.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:6px}
+.nav-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .25s;position:relative}
+.nav-icon:hover{background:var(--beige)}
+.nav-icon svg{fill:none;stroke:var(--deep);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+.nav-bag-count{position:absolute;top:4px;right:4px;min-width:16px;height:16px;background:var(--rose);border-radius:50%;font-size:9px;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 3px}
+.nav-cta{margin-left:8px;padding:9px 20px;background:var(--accent);color:#fff;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;transition:background .3s}
+.nav-cta:hover{background:var(--deep)}
+.lang-toggle{display:flex;align-items:center;gap:4px;margin-left:6px}
+.lang-btn{font-size:11px;font-weight:400;color:rgba(26,23,20,.35);background:none;border:none;cursor:pointer;padding:2px 4px;transition:color .2s;font-family:inherit}
+.lang-btn.active{color:var(--deep);font-weight:500}
+.lang-sep{color:var(--border);font-size:12px}
+/* ════ AUTH LAYOUT ════ */
+.auth-page{
+  min-height:calc(100vh - var(--nav-h));
+  margin-top:var(--nav-h);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--cream);padding:48px 24px;
+}
+.auth-right{
+  width:100%;max-width:480px;
+  background:var(--warm-white);
+  border:1px solid var(--border);
+  padding:48px 52px;
+  box-shadow:0 8px 40px rgba(26,23,20,.07);
+}
+.auth-right::-webkit-scrollbar{width:3px}
+.auth-right::-webkit-scrollbar-thumb{background:var(--border)}
+.auth-panel{display:none}
+.auth-panel.active{display:flex;flex-direction:column;animation:panelIn .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.auth-eyebrow{
+  font-size:9px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px;
+  display:flex;align-items:center;gap:9px;
+}
+.auth-eyebrow::before{content:'';width:22px;height:1px;background:var(--accent);opacity:.5}
+.auth-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3vw,44px);font-weight:400;color:var(--deep);
+  line-height:1.1;margin-bottom:6px;
+}
+.auth-title em{font-style:italic;color:var(--taupe);font-weight:300}
+.auth-sub{font-size:13px;font-weight:300;color:var(--taupe);margin-bottom:28px;line-height:1.6}
+/* Fields */
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fl{font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe)}
+.fi-wrap{position:relative}
+.fi{
+  width:100%;padding:11px 14px;
+  border:1.5px solid var(--border);
+  font-family:'Outfit',sans-serif;font-size:13.5px;
+  color:var(--deep);background:var(--cream);outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.fi:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(184,134,90,.08)}
+.fi::placeholder{color:rgba(138,121,104,.45);font-weight:300}
+.fg.err .fi{border-color:var(--rose)}
+.ferr{font-size:10.5px;color:var(--rose);display:none;margin-top:3px}
+.fg.err .ferr{display:block}
+/* Password eye */
+.eye{
+  position:absolute;right:11px;top:50%;transform:translateY(-50%);
+  color:var(--taupe);cursor:pointer;display:flex;align-items:center;
+  transition:color .2s;background:none;border:none;
+}
+.eye:hover{color:var(--deep)}
+.eye svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px}
+/* Phone */
+.phone-wrap{display:flex}
+.ccode{
+  flex-shrink:0;width:88px;padding:11px 8px;
+  border:1.5px solid var(--border);border-right:none;
+  background:var(--cream);color:var(--deep);font-size:12.5px;
+  outline:none;cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A7968' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 5px center;background-size:11px;
+  padding-right:20px;font-family:inherit;
+}
+.ccode:focus{border-color:var(--accent)}
+/* Gender */
+.gender-row{display:flex;gap:10px;margin-top:4px}
+.gender-opt{
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  padding:10px 18px;border:1.5px solid var(--border);flex:1;justify-content:center;
+  transition:border-color .2s,background .2s;
+}
+.gender-opt:hover{border-color:var(--accent)}
+.gender-opt.sel{border-color:var(--deep);background:var(--deep)}
+.gender-opt.sel .gicon svg{stroke:#fff}
+.gender-opt.sel .gtxt{color:#fff}
+.gicon svg{fill:none;stroke:var(--taupe);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:15px;height:15px;transition:stroke .2s}
+.gtxt{font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--taupe);transition:color .2s}
+/* Terms */
+.terms-row{display:flex;align-items:flex-start;gap:9px;margin:14px 0}
+.tcb{
+  width:15px;height:15px;min-width:15px;border:1.5px solid var(--border);
+  background:var(--cream);cursor:pointer;appearance:none;margin-top:2px;
+  position:relative;transition:border-color .2s,background .2s;
+}
+.tcb:checked{background:var(--deep);border-color:var(--deep)}
+.tcb:checked::after{
+  content:'';position:absolute;left:3px;top:0;width:6px;height:10px;
+  border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg);
+}
+.tctxt{font-size:12px;font-weight:300;color:var(--taupe);line-height:1.6}
+.tctxt a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+/* CTAs */
+.btn-main{
+  width:100%;padding:13px;background:var(--deep);color:#fff;
+  font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  text-align:center;margin-top:4px;cursor:pointer;border:none;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn-main:hover{transform:scale(1.01);box-shadow:0 4px 20px rgba(26,23,20,.16);filter:brightness(1.06)}
+.btn-main:disabled{opacity:.32;cursor:not-allowed;pointer-events:none;transform:none;box-shadow:none;filter:none}
+.btn-google{
+  width:100%;padding:12px;background:var(--warm-white);color:var(--deep);
+  border:1.5px solid var(--border);font-size:11px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:10px;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn-google:hover{transform:scale(1.01);box-shadow:0 4px 14px rgba(26,23,20,.1);filter:brightness(1.03)}
+.auth-divider{
+  display:flex;align-items:center;gap:12px;margin:18px 0;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);
+}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-switch{text-align:center;margin-top:18px;font-size:13px;font-weight:300;color:var(--taupe)}
+.alink{color:var(--accent);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.alink:hover{color:var(--deep)}
+.forgot-link{
+  font-size:11.5px;font-weight:300;color:var(--taupe);text-align:right;
+  cursor:pointer;margin-top:-8px;margin-bottom:16px;display:block;
+  text-decoration:underline;text-underline-offset:2px;transition:color .2s;
+}
+.forgot-link:hover{color:var(--accent)}
+/* Reset success */
+.reset-ok{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0}
+.reset-ok-icon{width:58px;height:58px;border-radius:50%;background:rgba(184,134,90,.1);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.reset-ok-icon svg{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:26px;height:26px}
+/* Toast */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:9000;
+  padding:12px 20px;background:var(--deep);color:#fff;font-size:12px;
+  box-shadow:0 8px 28px rgba(26,23,20,.18);display:flex;align-items:center;gap:8px;
+  transform:translateY(12px);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:13px;height:13px;flex-shrink:0}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="pictura-v2.html" class="nav-logo">PICTURA</a>
+  <ul class="nav-links">
+    <li><a href="the-designer.html">The Designer</a></li>
+    <li><a href="pictura-designs.html?gender=men">Pictura Designs</a></li>
+    <li><a href="best-seller.html">Best Seller</a></li>
+    <li><a href="new-trends.html">New Trends</a></li>
+    <li><a href="flash-sale.html">Flash Sale</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon" title="Account" style="background:var(--beige)">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+    <button class="nav-icon" title="Wishlist">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    </button>
+    <button class="nav-icon" title="Cart" style="position:relative">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="nav-bag-count">0</span>
+    </button>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="langEN" onclick="setLang('en')">EN</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" id="langAR" onclick="setLang('ar')">ع</button>
+    </div>
+    <a href="the-designer.html" class="nav-cta">✦ Design Yours</a>
+  </div>
+</nav>
+
+<!-- AUTH PAGE -->
+<div class="auth-page">
+
+
+  <div class="auth-right">
+
+    <!-- LOGIN -->
+    <div class="auth-panel active" id="panelLogin">
+      <p class="auth-eyebrow">Welcome</p>
+      <h1 class="auth-title">Sign <em>In</em></h1>
+      <p class="auth-sub">Enter your details to access your Pictura account.</p>
+
+      <div class="fg" id="g-lemail">
+        <label class="fl">Email Address</label>
+        <input class="fi" type="email" id="lemail" placeholder="you@example.com" autocomplete="email">
+        <span class="ferr">Please enter a valid email.</span>
+      </div>
+
+      <div class="fg" id="g-lpw">
+        <label class="fl">Password</label>
+        <div class="fi-wrap">
+          <input class="fi" type="password" id="lpw" placeholder="Your password" style="padding-right:40px" autocomplete="current-password">
+          <button class="eye" onclick="eyeToggle('lpw',this)" tabindex="-1" type="button">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <span class="ferr">Password is required.</span>
+      </div>
+
+      <span class="forgot-link" onclick="showPanel('panelForgot')">Forgot your password?</span>
+
+      <button class="btn-main" id="btnLogin" onclick="doLogin()" disabled>Sign In</button>
+
+      <div class="auth-divider">or</div>
+
+      <button class="btn-google" onclick="googleAuth()">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Continue with Google
+      </button>
+
+      <p class="auth-switch">Don't have an account? <span class="alink" onclick="showPanel('panelSignup')">Sign Up</span></p>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="auth-panel" id="panelSignup">
+      <p class="auth-eyebrow">Join Pictura</p>
+      <h1 class="auth-title">Create <em>Account</em></h1>
+      <p class="auth-sub">Fill in your details to get started.</p>
+
+      <div class="frow">
+        <div class="fg" id="g-sname">
+          <label class="fl">Your Name</label>
+          <input class="fi" type="text" id="sname" placeholder="Ahmed Khalil" autocomplete="name">
+          <span class="ferr">Name is required.</span>
+        </div>
+        <div class="fg" id="g-semail">
+          <label class="fl">Email Address</label>
+          <input class="fi" type="email" id="semail" placeholder="you@example.com" autocomplete="email">
+          <span class="ferr">Enter a valid email.</span>
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="fg" id="g-spw">
+          <label class="fl">Password</label>
+          <div class="fi-wrap">
+            <input class="fi" type="password" id="spw" placeholder="Min 8 characters" style="padding-right:40px">
+            <button class="eye" onclick="eyeToggle('spw',this)" tabindex="-1" type="button">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="ferr">Minimum 8 characters.</span>
+        </div>
+        <div class="fg" id="g-spw2">
+          <label class="fl">Repeat Password</label>
+          <div class="fi-wrap">
+            <input class="fi" type="password" id="spw2" placeholder="Confirm password" style="padding-right:40px">
+            <button class="eye" onclick="eyeToggle('spw2',this)" tabindex="-1" type="button">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="ferr">Passwords don't match.</span>
+        </div>
+      </div>
+
+      <div class="fg" id="g-saddr">
+        <label class="fl">Address</label>
+        <input class="fi" type="text" id="saddr" placeholder="Street, City, Governorate" autocomplete="street-address">
+        <span class="ferr">Address is required.</span>
+      </div>
+
+      <div class="fg" id="g-sphone">
+        <label class="fl">Phone Number</label>
+        <div class="phone-wrap">
+          <select class="ccode" id="scode">
+            <option value="+20">+20 🇪🇬</option>
+            <option value="+971">+971 🇦🇪</option>
+            <option value="+966">+966 🇸🇦</option>
+            <option value="+965">+965 🇰🇼</option>
+            <option value="+974">+974 🇶🇦</option>
+            <option value="+962">+962 🇯🇴</option>
+            <option value="+961">+961 🇱🇧</option>
+            <option value="+1">+1 🇺🇸</option>
+            <option value="+44">+44 🇬🇧</option>
+          </select>
+          <input class="fi" type="tel" id="sphone" placeholder="010 0000 0000" style="border-left:none" autocomplete="tel">
+        </div>
+        <span class="ferr">Enter a valid phone number.</span>
+      </div>
+
+      <div class="fg">
+        <label class="fl">Gender</label>
+        <div class="gender-row">
+          <div class="gender-opt" id="gMale" onclick="selGender('Male',this)">
+            <span class="gicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M8 20v-2a4 4 0 018 0v2"/></svg></span>
+            <span class="gtxt">Male</span>
+          </div>
+          <div class="gender-opt" id="gFemale" onclick="selGender('Female',this)">
+            <span class="gicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M12 11v7M9 15h6"/></svg></span>
+            <span class="gtxt">Female</span>
+          </div>
+        </div>
+      </div>
+
+      <label class="terms-row">
+        <input type="checkbox" class="tcb" id="sterms">
+        <span class="tctxt">By signing up you agree to our <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></span>
+      </label>
+
+      <button class="btn-main" id="btnSignup" onclick="doSignup()" disabled>Create Account</button>
+
+      <div class="auth-divider">or</div>
+
+      <button class="btn-google" onclick="googleAuth()">
+        <svg width="17" height="17" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Continue with Google
+      </button>
+
+      <p class="auth-switch">Already have an account? <span class="alink" onclick="showPanel('panelLogin')">Sign In</span></p>
+    </div>
+
+    <!-- FORGOT PASSWORD -->
+    <div class="auth-panel" id="panelForgot">
+      <p class="auth-eyebrow">Account Recovery</p>
+      <h1 class="auth-title">Reset <em>Password</em></h1>
+      <div id="forgotForm">
+        <p style="font-size:13px;font-weight:300;color:var(--taupe);margin-bottom:20px;line-height:1.6">Enter your email and we'll send you a link to reset your password.</p>
+        <div class="fg" id="g-femail">
+          <label class="fl">Email Address</label>
+          <input class="fi" type="email" id="femail" placeholder="you@example.com" autocomplete="email">
+          <span class="ferr">Please enter a valid email.</span>
+        </div>
+        <button class="btn-main" id="btnForgot" onclick="doForgot()" disabled>Send Reset Link</button>
+      </div>
+
+      <div id="forgotOk" style="display:none">
+        <div class="reset-ok">
+          <div class="reset-ok-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--deep);margin-bottom:10px">Check your inbox</h2>
+          <p style="font-size:13px;font-weight:300;color:var(--taupe);line-height:1.7;max-width:290px;margin:0 auto 22px">We sent a reset link to <strong id="fsentEmail" style="color:var(--deep);font-weight:500"></strong>. It may take a minute to arrive.</p>
+          <button class="btn-main" style="max-width:200px" onclick="showPanel('panelLogin')">Back to Sign In</button>
+          <p class="auth-switch" style="margin-top:12px">Didn't get it? <span class="alink" onclick="resend()">Resend</span></p>
+        </div>
+      </div>
+
+    </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg">Done</span>
+</div>
+
+<script>
+/* Live field watching — enable/disable primary buttons */
+function watchLogin(){
+  var e=document.getElementById('lemail').value.trim();
+  var p=document.getElementById('lpw').value;
+  var btn=document.getElementById('btnLogin');
+  if(btn)btn.disabled=!(e&&p);
+}
+function watchSignup(){
+  var name=document.getElementById('sname').value.trim();
+  var email=document.getElementById('semail').value.trim();
+  var pw=document.getElementById('spw').value;
+  var pw2=document.getElementById('spw2').value;
+  var addr=document.getElementById('saddr').value.trim();
+  var phone=document.getElementById('sphone').value.trim();
+  var terms=document.getElementById('sterms').checked;
+  var btn=document.getElementById('btnSignup');
+  if(btn)btn.disabled=!(name&&email&&pw&&pw2&&addr&&phone&&terms);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  ['lemail','lpw'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('input',watchLogin);
+  });
+  ['sname','semail','spw','spw2','saddr','sphone'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('input',watchSignup);
+  });
+  var femail=document.getElementById('femail');
+  if(femail)femail.addEventListener('input',function(){
+    var btn=document.getElementById('btnForgot');
+    if(btn)btn.disabled=!this.value.trim();
+  });
+  var sterms=document.getElementById('sterms');
+  if(sterms)sterms.addEventListener('change',watchSignup);
+});
+/* Panel switching */
+function showPanel(id){
+  document.querySelectorAll('.auth-panel').forEach(p=>p.classList.remove('active'));
+  var p=document.getElementById(id);
+  if(p){p.classList.add('active');}
+  document.querySelector('.auth-right').scrollTop=0;
+}
+
+/* Password eye toggle */
+function eyeToggle(id,btn){
+  var inp=document.getElementById(id);
+  var show=inp.type==='password';
+  inp.type=show?'text':'password';
+  btn.querySelector('svg').innerHTML=show
+    ?'<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+    :'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+}
+
+/* Gender */
+function selGender(val,el){
+  document.querySelectorAll('.gender-opt').forEach(g=>g.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+/* Toast */
+function showToast(msg){
+  document.getElementById('toastMsg').textContent=msg;
+  var t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3000);
+}
+
+/* Validation */
+function setErr(id,on){document.getElementById(id).classList.toggle('err',on);return on;}
+function isEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());}
+
+/* Login */
+function doLogin(){
+  var email=document.getElementById('lemail').value;
+  var pw=document.getElementById('lpw').value;
+  var e=false;
+  if(!isEmail(email)){setErr('g-lemail',true);e=true;}else setErr('g-lemail',false);
+  if(!pw){setErr('g-lpw',true);e=true;}else setErr('g-lpw',false);
+  if(e)return;
+  showToast('Signing you in…');
+  setTimeout(function(){window.location.href='pictura-v2.html';},1200);
+}
+
+/* Sign up */
+function doSignup(){
+  var name=document.getElementById('sname').value.trim();
+  var email=document.getElementById('semail').value.trim();
+  var pw=document.getElementById('spw').value;
+  var pw2=document.getElementById('spw2').value;
+  var addr=document.getElementById('saddr').value.trim();
+  var phone=document.getElementById('sphone').value.trim();
+  var terms=document.getElementById('sterms').checked;
+  var e=false;
+  if(!name){setErr('g-sname',true);e=true;}else setErr('g-sname',false);
+  if(!isEmail(email)){setErr('g-semail',true);e=true;}else setErr('g-semail',false);
+  if(pw.length<8){setErr('g-spw',true);e=true;}else setErr('g-spw',false);
+  if(pw!==pw2){setErr('g-spw2',true);e=true;}else setErr('g-spw2',false);
+  if(!addr){setErr('g-saddr',true);e=true;}else setErr('g-saddr',false);
+  if(!phone||phone.replace(/\D/g,'').length<7){setErr('g-sphone',true);e=true;}else setErr('g-sphone',false);
+  if(!terms){showToast('Please agree to the Terms & Conditions first.');e=true;}
+  if(e)return;
+  showToast('Welcome to Pictura ✦');
+  setTimeout(function(){window.location.href='pictura-v2.html';},1500);
+}
+
+/* Forgot */
+function doForgot(){
+  var email=document.getElementById('femail').value.trim();
+  if(!isEmail(email)){setErr('g-femail',true);return;}
+  setErr('g-femail',false);
+  document.getElementById('fsentEmail').textContent=email;
+  document.getElementById('forgotForm').style.display='none';
+  document.getElementById('forgotOk').style.display='block';
+}
+function resend(){showToast('Reset link resent — check your inbox.');}
+
+/* Google */
+function googleAuth(){showToast('Redirecting to Google…');}
+
+/* Lang stub */
+function setLang(l){
+  document.getElementById('langEN').classList.toggle('active',l==='en');
+  document.getElementById('langAR').classList.toggle('active',l==='ar');
+}
+</script>
+</body>
+</html>
